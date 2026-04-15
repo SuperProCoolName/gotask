@@ -11,12 +11,14 @@ const (
 )
 
 type Task struct {
-	ID          int64     `json:"id"`
-	Title       string    `json:"title"`
-	Description string    `json:"description"`
-	Status      Status    `json:"status"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID               int64              	`json:"id"`
+	Title            string             	`json:"title"`
+	Description      string             	`json:"description"`
+	Status           Status             	`json:"status"`
+	CreatedAt        time.Time          	`json:"created_at"`
+	UpdatedAt        time.Time          	`json:"updated_at"`
+	Recurrence       *RecurrenceSettings 	`json:"recurrence,omitempty"`
+	IsRecurringTask  bool               	`json:"is_recurring_task"`
 }
 
 func (s Status) Valid() bool {
